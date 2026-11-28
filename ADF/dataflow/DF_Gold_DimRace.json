@@ -1,0 +1,83 @@
+{
+	"name": "DF_Gold_DimRace",
+	"properties": {
+		"folder": {
+			"name": "Gold"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Silver_Races_SQL",
+						"type": "DatasetReference"
+					},
+					"name": "OrigenRaces"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Gold_DimRace_SQL",
+						"type": "DatasetReference"
+					},
+					"name": "DestinoDimRace"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(",
+				"          raceId as integer,",
+				"          year as integer,",
+				"          round as integer,",
+				"          circuitId as integer,",
+				"          name as string,",
+				"          date as date,",
+				"          time as string,",
+				"          url as string,",
+				"          fp1_date as string,",
+				"          fp1_time as string,",
+				"          fp2_date as string,",
+				"          fp2_time as string,",
+				"          fp3_date as string,",
+				"          fp3_time as string,",
+				"          quali_date as string,",
+				"          quali_time as string,",
+				"          sprint_date as string,",
+				"          sprint_time as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> OrigenRaces",
+				"OrigenRaces sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          race_sk as integer,",
+				"          race_id as integer,",
+				"          season_year as integer,",
+				"          round_number as integer,",
+				"          race_name as string,",
+				"          race_date as date,",
+				"          race_time_utc as timestamp",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     postSQLs:['UPDATE g\\nSET g.race_time_utc = TRY_CONVERT(TIME(0), s.[time])\\nFROM gold.dim_race g\\nINNER JOIN silver.races s\\n    ON g.race_id = s.raceId;'],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          race_id = raceId,",
+				"          season_year = year,",
+				"          round_number = round,",
+				"          race_name = name,",
+				"          race_date = date",
+				"     )) ~> DestinoDimRace"
+			]
+		}
+	}
+}

@@ -1,0 +1,80 @@
+{
+	"name": "DF_Gold_DimDate",
+	"properties": {
+		"folder": {
+			"name": "Gold"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Gold_Calendar_SQL",
+						"type": "DatasetReference"
+					},
+					"name": "OrigenCalendar"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Gold_DimDate_SQL",
+						"type": "DatasetReference"
+					},
+					"name": "DestinoDimDate"
+				}
+			],
+			"transformations": [
+				{
+					"name": "PrepararDimDate"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          full_date as date",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> OrigenCalendar",
+				"OrigenCalendar derive(date_sk = toInteger(toString(full_date, 'yyyyMMdd')),",
+				"          year = year(full_date),",
+				"          decade = concat(substring(toString(year(full_date)), 1, 3), '0s'),",
+				"          quarter = toInteger(floor((month(full_date) - 1) / 3)) + 1,",
+				"          month = month(full_date),",
+				"          month_name = toString(full_date, 'MMMM'),",
+				"          day_of_week = toString(full_date, 'EEEE')) ~> PrepararDimDate",
+				"PrepararDimDate sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          date_sk as integer,",
+				"          full_date as date,",
+				"          year as integer,",
+				"          decade as string,",
+				"          quarter as integer,",
+				"          month as integer,",
+				"          month_name as string,",
+				"          day_of_week as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          date_sk,",
+				"          full_date,",
+				"          year,",
+				"          decade,",
+				"          quarter,",
+				"          month,",
+				"          month_name,",
+				"          day_of_week",
+				"     )) ~> DestinoDimDate"
+			]
+		}
+	}
+}

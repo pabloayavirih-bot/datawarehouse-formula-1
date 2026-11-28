@@ -1,0 +1,69 @@
+{
+	"name": "DF_Gold_DimStatus",
+	"properties": {
+		"folder": {
+			"name": "Gold"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Silver_Status_SQL",
+						"type": "DatasetReference"
+					},
+					"name": "OrigenStatus"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Gold_DimStatus_SQL",
+						"type": "DatasetReference"
+					},
+					"name": "DestinoDimStatus"
+				}
+			],
+			"transformations": [
+				{
+					"name": "PrepararDimStatus"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          statusId as integer,",
+				"          status as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> OrigenStatus",
+				"OrigenStatus derive(status_category = case(     regexMatch(lower(trim(status)), '^(finished|[+][0-9]+ laps?)$'),     'Finished',      in([3,4,20,104,130], statusId),     'Accident',      in([         5,6,7,8,9,10,         21,22,23,24,25,26,27,28,29,30,         32,33,34,35,36,37,38,39,40,41,42,43,44,         46,47,48,49,51,56,59,60,61,         63,64,65,67,69,70,71,72,         74,75,76,79,80,         83,84,85,86,87,91,93,94,95,         98,99,101,102,103,105,106,         108,109,110,121,126,129,         131,132,135,136,140,141     ], statusId),     'Mechanical',      'Other' ),",
+				"          is_finished_flag = regexMatch(lower(trim(status)), '^(finished|[+][0-9]+ laps?)$')) ~> PrepararDimStatus",
+				"PrepararDimStatus sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          status_sk as integer,",
+				"          status_id as integer,",
+				"          status_description as string,",
+				"          status_category as string,",
+				"          is_finished_flag as boolean",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          status_id = statusId,",
+				"          status_description = status,",
+				"          status_category,",
+				"          is_finished_flag",
+				"     )) ~> DestinoDimStatus"
+			]
+		}
+	}
+}
