@@ -1,0 +1,140 @@
+﻿status_sk,status_id,status_description,status_category,is_finished_flag
+140,1,Finished,Finished,True
+141,2,Disqualified,Other,False
+142,3,Accident,Accident,False
+143,4,Collision,Accident,False
+144,5,Engine,Mechanical,False
+145,6,Gearbox,Mechanical,False
+146,7,Transmission,Mechanical,False
+147,8,Clutch,Mechanical,False
+148,9,Hydraulics,Mechanical,False
+149,10,Electrical,Mechanical,False
+150,11,+1 Lap,Finished,True
+151,12,+2 Laps,Finished,True
+152,13,+3 Laps,Finished,True
+153,14,+4 Laps,Finished,True
+154,15,+5 Laps,Finished,True
+155,16,+6 Laps,Finished,True
+156,17,+7 Laps,Finished,True
+157,18,+8 Laps,Finished,True
+158,19,+9 Laps,Finished,True
+159,20,Spun off,Accident,False
+160,21,Radiator,Mechanical,False
+161,22,Suspension,Mechanical,False
+162,23,Brakes,Mechanical,False
+163,24,Differential,Mechanical,False
+164,25,Overheating,Mechanical,False
+165,26,Mechanical,Mechanical,False
+166,27,Tyre,Mechanical,False
+167,28,Driver Seat,Mechanical,False
+168,29,Puncture,Mechanical,False
+169,30,Driveshaft,Mechanical,False
+170,31,Retired,Other,False
+171,32,Fuel pressure,Mechanical,False
+172,33,Front wing,Mechanical,False
+173,34,Water pressure,Mechanical,False
+174,35,Refuelling,Mechanical,False
+175,36,Wheel,Mechanical,False
+176,37,Throttle,Mechanical,False
+177,38,Steering,Mechanical,False
+178,39,Technical,Mechanical,False
+179,40,Electronics,Mechanical,False
+180,41,Broken wing,Mechanical,False
+181,42,Heat shield fire,Mechanical,False
+182,43,Exhaust,Mechanical,False
+183,44,Oil leak,Mechanical,False
+184,45,+11 Laps,Finished,True
+185,46,Wheel rim,Mechanical,False
+186,47,Water leak,Mechanical,False
+187,48,Fuel pump,Mechanical,False
+188,49,Track rod,Mechanical,False
+189,50,+17 Laps,Finished,True
+190,51,Oil pressure,Mechanical,False
+191,53,+13 Laps,Finished,True
+192,54,Withdrew,Other,False
+193,55,+12 Laps,Finished,True
+194,56,Engine fire,Mechanical,False
+195,58,+26 Laps,Finished,True
+196,59,Tyre puncture,Mechanical,False
+197,60,Out of fuel,Mechanical,False
+198,61,Wheel nut,Mechanical,False
+199,62,Not classified,Other,False
+200,63,Pneumatics,Mechanical,False
+201,64,Handling,Mechanical,False
+202,65,Rear wing,Mechanical,False
+203,66,Fire,Other,False
+204,67,Wheel bearing,Mechanical,False
+205,68,Physical,Other,False
+206,69,Fuel system,Mechanical,False
+207,70,Oil line,Mechanical,False
+208,71,Fuel rig,Mechanical,False
+209,72,Launch control,Mechanical,False
+210,73,Injured,Other,False
+211,74,Fuel,Mechanical,False
+212,75,Power loss,Mechanical,False
+213,76,Vibrations,Mechanical,False
+214,77,107% Rule,Other,False
+215,78,Safety,Other,False
+216,79,Drivetrain,Mechanical,False
+217,80,Ignition,Mechanical,False
+218,81,Did not qualify,Other,False
+219,82,Injury,Other,False
+220,83,Chassis,Mechanical,False
+221,84,Battery,Mechanical,False
+222,85,Stalled,Mechanical,False
+223,86,Halfshaft,Mechanical,False
+224,87,Crankshaft,Mechanical,False
+225,88,+10 Laps,Finished,True
+226,89,Safety concerns,Other,False
+227,90,Not restarted,Other,False
+228,91,Alternator,Mechanical,False
+229,92,Underweight,Other,False
+230,93,Safety belt,Mechanical,False
+231,94,Oil pump,Mechanical,False
+232,95,Fuel leak,Mechanical,False
+233,96,Excluded,Other,False
+234,97,Did not prequalify,Other,False
+235,98,Injection,Mechanical,False
+236,99,Distributor,Mechanical,False
+237,100,Driver unwell,Other,False
+238,101,Turbo,Mechanical,False
+239,102,CV joint,Mechanical,False
+240,103,Water pump,Mechanical,False
+241,104,Fatal accident,Accident,False
+242,105,Spark plugs,Mechanical,False
+243,106,Fuel pipe,Mechanical,False
+244,107,Eye injury,Other,False
+245,108,Oil pipe,Mechanical,False
+246,109,Axle,Mechanical,False
+247,110,Water pipe,Mechanical,False
+248,111,+14 Laps,Finished,True
+249,112,+15 Laps,Finished,True
+250,113,+25 Laps,Finished,True
+251,114,+18 Laps,Finished,True
+252,115,+22 Laps,Finished,True
+253,116,+16 Laps,Finished,True
+254,117,+24 Laps,Finished,True
+255,118,+29 Laps,Finished,True
+256,119,+23 Laps,Finished,True
+257,120,+21 Laps,Finished,True
+258,121,Magneto,Mechanical,False
+259,122,+44 Laps,Finished,True
+260,123,+30 Laps,Finished,True
+261,124,+19 Laps,Finished,True
+262,125,+46 Laps,Finished,True
+263,126,Supercharger,Mechanical,False
+264,127,+20 Laps,Finished,True
+265,128,+42 Laps,Finished,True
+266,129,Engine misfire,Mechanical,False
+267,130,Collision damage,Accident,False
+268,131,Power Unit,Mechanical,False
+269,132,ERS,Mechanical,False
+270,133,+49 Laps,Finished,True
+271,134,+38 Laps,Finished,True
+272,135,Brake duct,Mechanical,False
+273,136,Seat,Mechanical,False
+274,137,Damage,Other,False
+275,138,Debris,Other,False
+276,139,Illness,Other,False
+277,140,Undertray,Mechanical,False
+278,141,Cooling system,Mechanical,False
